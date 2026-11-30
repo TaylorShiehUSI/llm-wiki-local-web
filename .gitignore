@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+web/dist/
+server/dist/
+*.tsbuildinfo
+
+# Local runtime state, Vault path config, backups & caches
+.data/
+tmp/
+.tmp/
+
+# Environment & credentials
+.env
+.env.*
+*.local
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Private vault / Obsidian metadata (never commit)
+.obsidian/
+vault/
+
+# Local plan review copies / drafts (keep IMPLEMENTATION_PLAN.md as canonical)
+IMPLEMENTATION_PLAN -*.md
+IMPLEMENTATION_PLAN[0-9]*.md
+IMPLEMENTATION_PLAN_*.md
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

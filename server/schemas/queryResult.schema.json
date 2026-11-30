@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coverage",
+    "coverageSummary",
+    "answerMarkdown",
+    "sources",
+    "suggestedNextStep"
+  ],
+  "properties": {
+    "coverage": {
+      "type": "string",
+      "enum": ["wiki_only", "raw_only", "both", "not_found"]
+    },
+    "coverageSummary": {
+      "type": "string",
+      "description": "一句話說明本次查詢命中正式筆記、原始資料、兩者皆有，或是本次查詢未找到"
+    },
+    "answerMarkdown": {
+      "type": "string",
+      "description": "給使用者閱讀的繁體中文 Markdown 綜合回答"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sourceType", "reason", "excerpt"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "相對於 Vault 根目錄的檔案路徑，統一使用正斜線 /"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": ["wiki", "raw", "other"]
+          },
+          "reason": {
+            "type": "string",
+            "description": "為何引用這個來源檔案"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "來自該檔案的簡短關鍵摘錄"
+          }
+        }
+      }
+    },
+    "suggestedNextStep": {
+      "type": "string",
+      "description": "若僅命中 raw 或本次查詢未找到，建議後續是否整理或轉入 Inbox"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "llm-wiki-local-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local web interface for Obsidian LLM Wiki search and Codex CLI Q&A",
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite --config web/vite.config.ts --configLoader runner",
+    "dev": "concurrently -k -n server,web -c cyan,green \"npm run dev:server\" \"npm run dev:web\"",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:web": "vite build --config web/vite.config.ts --configLoader runner",
+    "build": "npm run build:server && npm run build:web",
+    "start": "node dist/server/index.js",
+    "test": "npm run build:server && node --test tests/commit01.regression.test.mjs tests/commit02.inbox.test.mjs tests/commit03.sse-history.test.mjs",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p web/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "diff": "^9.0.0",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

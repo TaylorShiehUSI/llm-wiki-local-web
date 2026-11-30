@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "relatedNotes", "proposals"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "對這筆 Inbox 素材的核心摘要與建議歸檔方向（繁體中文）"
+    },
+    "relatedNotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sourceType", "relevance"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "相對於 Vault 根目錄的既有筆記路徑，統一使用正斜線 /"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": ["wiki", "raw", "other"]
+          },
+          "relevance": {
+            "type": "string",
+            "description": "這篇筆記與本筆 Inbox 素材的關聯理由"
+          }
+        }
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "targetPath",
+          "rationale",
+          "placementHint",
+          "proposedContent"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["update", "create"]
+          },
+          "targetPath": {
+            "type": "string",
+            "description": "必須位於 wiki/ 目錄內的 .md 相對路徑（統一使用 /）"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "為何建議新增或修改這個檔案"
+          },
+          "placementHint": {
+            "type": "string",
+            "description": "建議補入的位置或章節說明"
+          },
+          "proposedContent": {
+            "type": "string",
+            "description": "該檔案套用後的完整 Markdown 內容（須完整保留原檔其他段落，不可省略）"
+          }
+        }
+      }
+    }
+  }
+}
